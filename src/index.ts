@@ -46,7 +46,7 @@ function requireApiKey(req: Request, res: Response, next: NextFunction) {
       message: "Set API_KEY in the environment."
     });
   }
-  const supplied = req.header("authorization")?.replace(/^Bearer\\s+/i, "");
+  const supplied = req.header("authorization")?.replace(/^Bearer\s+/i, "");
   if (supplied !== apiKey) {
     return res.status(401).json({ ok: false, error: "UNAUTHORIZED" });
   }
